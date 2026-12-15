@@ -127,10 +127,11 @@ button.chk{background:none;padding:0;cursor:pointer}
 .chk.pop{animation:pop .4s}
 .gs{margin-top:12px;background:var(--ring);border-radius:18px;padding:12px}
 .gs select{background:var(--solid)}
-.st{display:flex;align-items:center;gap:10px;margin-top:8px}
-.st span{flex:1;font-size:13px}
-.st select{width:110px}
-.st em{font-style:normal;font-size:12px;color:var(--mute);width:30px}
+.st{display:flex;align-items:center;gap:8px;margin-top:8px}
+.st span{flex:1;font-size:13px;min-width:44px}
+.st select{width:88px}
+.st input{width:72px;padding:10px 6px;text-align:center}
+.st em{font-style:normal;font-size:12px;color:var(--mute);width:26px}
 .ge{display:flex;gap:10px;align-items:center;margin-top:10px}
 .ge .gi{width:52px;height:52px;border-radius:14px}
 .ge .btn{white-space:nowrap}
@@ -227,6 +228,8 @@ Object.assign(TX.ar,{rep:'تقرير الأسبوع',commit:'الالتزام',g
 Object.assign(TX.ar,{gym:'الجيم',gymD:'يستبدل تبويب الجدول بتبويب الجيم، ويضيف التمارين للتقارير والملخص.',exs:'التمارين (اضغط الصورة لتغييرها)',exName:'اسم التمرين',addEx:'إضافة',spName:'اسم اليوم (مثل: رجل، بوش، بول)',addSp:'إضافة يوم',sps:'أيام التمرين: اختر الأيام والتمارين',today_g:'تمرين اليوم',rest:'😌 اليوم راحة',restD:'ما عندك تمرين اليوم. تقدر تبدأ يوم تمرين إذا تبي:',setsN:'عدد العدّات',setN:'عدّة',kgU:'كجم',noGym:'جهّز الجيم من الإعدادات: أضف تمارينك وحدد أيامك.',goSet:'فتح الإعدادات',plans:'الخطة',wk:'أسبوعي',mo:'شهري',fin:'ملخص الخطة',finT:'🏁 ملخص الخطة',finD:'خلصت خطتك! اضغط وشوف نتيجتك كاملة.',gSess:'جلسات الجيم',gSets:'عدّات الجيم',lifts:'🏋️ أعلى الأوزان',streakB:'أطول سلسلة',full:'مساحة التخزين ممتلئة، قلل الصور',delQ:'متأكد من الحذف؟',wkS:'جدول الأسبوع'});Object.assign(TX.en,{gym:'Gym',gymD:'Replaces the Plan tab with Gym and adds workouts to reports and summary.',exs:'Exercises (tap photo to change)',exName:'Exercise name',addEx:'Add',spName:'Day name (e.g. Legs, Push, Pull)',addSp:'Add day',sps:'Training days: pick days and exercises',today_g:'Today’s workout',rest:'😌 Rest day',restD:'No workout today. Start a training day if you want:',setsN:'Number of sets',setN:'Set',kgU:'kg',noGym:'Set up your gym in Settings: add exercises and pick your days.',goSet:'Open settings',plans:'Plan',wk:'Weekly',mo:'Monthly',fin:'Plan summary',finT:'🏁 Plan summary',finD:'You finished your plan! Tap to see your full result.',gSess:'Gym sessions',gSets:'Gym sets',lifts:'🏋️ Top weights',streakB:'Longest streak',full:'Storage is full, use fewer photos',delQ:'Delete?',wkS:'Week schedule'});
 Object.assign(TX.ar,{cnt:'عدد أيام التمرين في الأسبوع',startD:'تاريخ أول تمرين (بداية الدورة)',cycD:'الأيام تتتابع ورا بعض من هذا التاريخ بالترتيب، وباقي أيام الأسبوع راحة، وتتكرر كل أسبوع. التواريخ تتحدث لحالها.',dayN:'اليوم',restW:'راحة'});Object.assign(TX.en,{cnt:'Training days per week',startD:'First workout date (cycle start)',cycD:'Days run back to back in order from this date, the rest of the week is rest, and it repeats weekly. Dates update automatically.',dayN:'Day',restW:'Rest'});
 Object.assign(TX.ar,{seq:'ترتيب الدورة (أيام التمرين والراحة)',addW:'يوم تمرين',addR:'يوم راحة',cyl:'طول الدورة (أيام):',cycD:'رتّب أيام التمرين والراحة كما تبي بالأسهم. الترتيب يتكرر ورا بعض من تاريخ أول تمرين، والتواريخ تتحدث لحالها.'});Object.assign(TX.en,{seq:'Cycle order (workout and rest days)',addW:'Workout day',addR:'Rest day',cyl:'Cycle length (days):',cycD:'Arrange workout and rest days with the arrows. The order repeats back to back from the first workout date, and dates update automatically.'});
+Object.assign(TX.ar,{menuT:'جدول الأكل',menuAuto:'تلقائي (يتبدل كل شهر)',tblN:'جدول',menuCur:'الجدول الحالي:',anyN:'رقم'});Object.assign(TX.en,{menuT:'Meal table',menuAuto:'Auto (changes every month)',tblN:'Table',menuCur:'Current table:',anyN:'Any'});
+Object.assign(TX.ar,{skipB:'استثناء اليوم',skipUndo:'إلغاء الاستثناء',skipQ:'تستثني اليوم؟ كل شي يتأجل ليوم بعده: الجدول والأكل والتمرين وعدّاد الأيام.',skipT:'اليوم مستثنى',skipD:'ما راح يتحسب اليوم من خطتك. جدول اليوم والأكل والتمرين انتقلوا لبكرة، وعدّاد الأيام وقف.',skipN:'أيام مستثناة'});Object.assign(TX.en,{skipB:'Skip today',skipUndo:'Undo skip',skipQ:'Skip today? Everything shifts to the next day: schedule, meals, workout and day counter.',skipT:'Today is skipped',skipD:'Today will not count in your plan. Schedule, meals and workout moved to tomorrow, and the day counter paused.',skipN:'Skipped days'});
 const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const todayKey=()=>dk(new Date());
 const isSat=k=>new Date(k+'T00:00:00').getDay()===6;
@@ -257,21 +260,51 @@ const MENU=[
 [["لبنة مع خيار ونعناع وطماطم + خبز أسمر + بيضة","Labneh with cucumber, mint & tomato + whole bread + an egg"],["كمثرى أو تفاحة","A pear or an apple"],["كفتة مشوية بالفرن (لحم أو دجاج) + سلطة + ربع طبق بطاطا حلوة مشوية","Oven-baked kofta (beef or chicken) + salad + quarter plate baked sweet potato"],["زبادي مع قطع فاكهة","Yogurt with fruit pieces"],["عجة بالفطر والجبنة قليلة الدسم + سلطة","Mushroom & low-fat cheese omelette + salad"],["مشي مع الأهل أو الأصحاب 60 دقيقة","Walk with family or friends 60 min"]],
 [["بان كيك الشوفان والموز (بدون سكر) مع زبادي","Oat-banana pancakes (no sugar) with yogurt"],["كوب بطيخ أو عنب","A cup of watermelon or grapes"],["مشاوي (دجاج أو لحم) + ربع طبق أرز مبهّر + سلطة كبيرة","Grilled chicken or beef + quarter plate spiced rice + big salad"],["خضار مقطعة مع لبن","Cut veggies with laban"],["شوربة دجاج مع خضار","Chicken & vegetable soup"],["كرة أو مشي بعد الجمعة 45 دقيقة","Ball sports or a walk after Jumu’ah 45 min"]],
 [["بيضتان (مسلوقتان أو بقليل زيت) + خبز أسمر + خضار","2 eggs (boiled or lightly fried) + whole bread + veggies"],null,["وجبة فري: وجبة وحدة تحبها، طبق وحدة بدون إعادة","Free meal: one meal you love, one plate, no seconds"],null,["سلطة دجاج مشوي مع خضار + حمص ملعقتين","Grilled chicken salad with veggies + 2 tbsp hummus"],["نشاط ممتع 60 دقيقة","Fun activity 60 min"]]];
-function menuTask(x,k){const m=MT[x.id],it=MENU[new Date(k+'T00:00:00').getDay()][MI.indexOf(x.id)];if(!m||!it)return x;return Object.assign({},x,{ar:m[0]+' '+m[1].ar+': '+it[0],en:m[0]+' '+m[1].en+': '+it[1]})}
-function weekMenu(){const td=new Date().getDay();return MENU.map((row,i)=>`<div class="meal"><b>${DAYN[S.lang][i]}${i===td?' ⭐':''}</b><br>${MI.map((id,j)=>row[j]?(i===6&&id==='ln'?'🎉':MT[id][0])+' '+row[j][S.lang==='ar'?0:1]:'').filter(Boolean).join('<br>')}</div>`).join('')}
+const M2=[['ساندويتش بيض مسلوق وخيار بخبز أسمر|Boiled egg & cucumber sandwich on whole bread','كوب فراولة أو عنب|A cup of strawberries or grapes','سمك مشوي بالليمون + أرز بني قليل + سلطة|Lemon grilled fish + a little brown rice + salad','جزر وخيار مع لبن|Carrot & cucumber with laban','شوربة دجاج بالخضار + سلطة|Chicken veggie soup + salad'],
+['شوفان بالحليب مع تمرة وقرفة|Oats with milk, one date & cinnamon','برتقالة|An orange','دجاج مشوي بالبهارات + خضار سوتيه + ربع طبق بطاطا|Spiced grilled chicken + sauteed veggies + quarter plate potato','زبادي سادة مع ملعقة عسل صغيرة|Plain yogurt with a small spoon of honey','تونة مع سلطة خضراء + شريحة خبز أسمر|Tuna salad + 1 slice whole bread'],
+['عجة بالخضار + شريحة خبز أسمر|Veggie frittata + 1 slice whole bread','كمثرى|A pear','كباب مشوي قليل الدسم + تبولة + ربع طبق أرز|Grilled lean kebab + tabbouleh + quarter plate rice','حفنة صغيرة جوز|A small handful of walnuts','سلطة حمص مع خضار|Chickpea veggie salad'],
+['لبنة مع طماطم وزيتون + خبز أسمر|Labneh with tomato & olives + whole bread','موزة صغيرة|A small banana','روبيان مشوي + ربع طبق أرز بسمتي + سلطة|Grilled shrimp + quarter plate basmati rice + salad','فشار بدون زبدة|Plain popcorn, no butter','شوربة عدس سميكة بالخضار|Thick lentil veggie soup'],
+['بان كيك شوفان مع توت وزبادي|Oat pancakes with berries & yogurt','تفاحة|An apple','دجاج مشوي على الفحم + حمص ملعقتين + فتوش|Charcoal chicken + 2 tbsp hummus + fattoush','خضار مقطعة مع لبن|Cut veggies with laban','ساندويتش صغير: خبز أسمر + جبنة قليلة الدسم + خيار|Small sandwich: whole bread + low-fat cheese + cucumber'],
+['فول بقليل زيت زيتون + خبز أسمر|Fava beans with a little olive oil + whole bread','برتقالة أو مندلينة|An orange or mandarin','مندي دجاج بدون جلد + ربع طبق أرز + سلطة كبيرة|Skinless chicken mandi + quarter plate rice + big salad','زبادي سادة|Plain yogurt','شوربة خضار + بيضة مسلوقة|Veggie soup + a boiled egg'],
+['بيضتان مسلوقتان + خبز أسمر + خضار|2 boiled eggs + whole bread + veggies','','','','سلطة تونة أو دجاج مشوي + حمص ملعقتين|Tuna or grilled chicken salad + 2 tbsp hummus']];
+const M3=[['توست أسمر بالأفوكادو وبيضة|Whole toast with avocado & an egg','خوخ أو مشمش|A peach or apricot','لحم مشوي قليل الدسم + خضار بالفرن + ربع طبق أرز|Lean grilled beef + oven veggies + quarter plate rice','لبن بالنعناع|Laban with mint','سلطة دجاج مشوي + شريحة خبز|Grilled chicken salad + 1 slice bread'],
+['زبادي مع شوفان وموز مقطع|Yogurt with oats & sliced banana','حفنة لوز (10 حبات)|A handful of almonds (about 10)','سمك مشوي + بطاطا حلوة مشوية + سلطة|Grilled fish + baked sweet potato + salad','تفاحة|An apple','شوربة طماطم + جبنة قليلة الدسم|Tomato soup + low-fat cheese'],
+['بيض مخفوق مع سبانخ + خبز أسمر|Scrambled eggs with spinach + whole bread','حفنة عنب|A handful of grapes','دجاج بالكاري الخفيف + خضار + ربع طبق أرز|Light chicken curry + veggies + quarter plate rice','جزر مع حمص|Carrots with hummus','سلطة تونة بالذرة والخس|Tuna, corn & lettuce salad'],
+['جبنة قليلة الدسم + خيار وطماطم + خبز أسمر|Low-fat cheese + cucumber & tomato + whole bread','كوب بطيخ|A cup of watermelon','شاورما دجاج صحية بصوص خفيف + سلطة|Healthy chicken shawarma, light sauce + salad','زبادي سادة|Plain yogurt','شوربة خضار + بيضة|Veggie soup + an egg'],
+['شوفان بالحليب مع تفاح وقرفة|Oats with milk, apple & cinnamon','برتقالة|An orange','برجر دجاج مشوي بخبز أسمر + سلطة بدون بطاطس|Grilled chicken burger on whole bun + salad, no fries','خيار مع لبن|Cucumber with laban','بيضتان مسلوقتان + سلطة|2 boiled eggs + salad'],
+['خبز أسمر مع لبنة وخيار + بيضة|Whole bread with labneh & cucumber + an egg','تمرتان|Two dates','برياني دجاج خفيف ربع طبق + رايتة + سلطة|Light chicken biryani quarter plate + raita + salad','حفنة صغيرة مكسرات|A small handful of nuts','شوربة عدس|Lentil soup'],
+['عجة بالجبنة والخضار + خبز أسمر|Cheese & veggie omelette + whole bread','','','','سلطة دجاج مشوي مع خضار|Grilled chicken salad with veggies']];
+const M4=[['ساندويتش لبنة وخضار بخبز أسمر|Labneh & veggie sandwich on whole bread','تفاحة مع ملعقة صغيرة زبدة فول سوداني|Apple with a teaspoon of peanut butter','دجاج مشوي بالليمون + سلطة يونانية + ربع طبق أرز|Lemon grilled chicken + Greek salad + quarter plate rice','زبادي بالفراولة|Plain yogurt with strawberries','شوربة فطر + سلطة|Mushroom soup + salad'],
+['أومليت بالفطر والفلفل + شريحة خبز|Mushroom & pepper omelette + 1 slice bread','موزة صغيرة|A small banana','سمك مشوي بالأعشاب + خضار مشوية + ربع طبق بطاطا|Herb grilled fish + roasted veggies + quarter plate potato','خيار وجزر|Cucumber & carrot sticks','ساندويتش تونة صغير بخبز أسمر|Small tuna sandwich on whole bread'],
+['شوفان بارد بالحليب والتوت|Overnight oats with milk & berries','برتقالة|An orange','كفتة دجاج بالفرن + سلطة + ربع طبق أرز|Oven chicken kofta + salad + quarter plate rice','فشار بدون زبدة|Plain popcorn, no butter','سلطة حمص بالخضار|Chickpea veggie salad'],
+['فول وبيضة مسلوقة + خبز أسمر|Fava beans + boiled egg + whole bread','كمثرى|A pear','شيش طاووق + ربع طبق أرز مبهر + سلطة|Shish tawook + quarter plate spiced rice + salad','حفنة صغيرة مكسرات|A small handful of nuts','شوربة دجاج|Chicken soup'],
+['بان كيك موز وشوفان بدون سكر|Banana-oat pancakes, no sugar','عنب|Grapes','لحم مشوي قليل الدسم + تبولة + حمص ملعقتين|Lean grilled meat + tabbouleh + 2 tbsp hummus','لبن|Laban','بيض مسلوق + جبنة قليلة الدسم + خضار|Boiled eggs + low-fat cheese + veggies'],
+['خبز أسمر بالجبنة والطماطم + بيضة|Whole bread with cheese & tomato + an egg','مندلينة|A mandarin','كبسة دجاج ربع طبق + سلطة كبيرة + لبن|Chicken kabsa quarter plate + big salad + laban','زبادي سادة|Plain yogurt','سلطة تونة|Tuna salad'],
+['بيضتان بقليل زيت + خبز أسمر + خضار|2 eggs lightly fried + whole bread + veggies','','','','سلطة دجاج مشوي + شوربة خضار|Grilled chicken salad + veggie soup']];
+const mkMenu=rows=>rows.map((r,i)=>{const e=r.map(x=>x?x.split('|'):null);return[e[0],e[1],i===6?MENU[6][2]:e[2],e[3],e[4],MENU[i][5]]});
+const MENUS=[MENU,mkMenu(M2),mkMenu(M3),mkMenu(M4)];
+function menuIdx(k){const n=MENUS.length;k=shf(k);if(S.menuSel!=null&&S.menuSel!=='auto')return Math.min(+S.menuSel,n-1);const a=new Date(S.p.sd+'T00:00:00'),b=new Date(k+'T00:00:00');let m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();if(b.getDate()<a.getDate())m--;return Math.max(0,m)%n}
+function smn(v){S.menuSel=v==='auto'?'auto':+v;save();render()}
+const gsets=(id,k)=>{const g=gd(k);return g.sets[id]!==undefined?g.sets[id]:Array(3).fill(lastW(id,k))};
+function gsx(id,i,v){const n=parseFloat(String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.'));if(!isNaN(n)&&n>=0)gsw(id,i,n);render()}
+const isSk=k=>(S.skip||[]).includes(k);
+const shf=k=>{const d=new Date(k+'T00:00:00');d.setDate(d.getDate()-(S.skip||[]).filter(x=>x<k).length);return dk(d)};
+function tgSkip(){const k=todayKey();S.skip=S.skip||[];const i=S.skip.indexOf(k);if(i<0){if(!confirm(t('skipQ')))return;S.skip.push(k)}else S.skip.splice(i,1);save();render()}
+function menuTask(x,k){const m=MT[x.id],it=MENUS[menuIdx(k)][dnum(shf(k))][MI.indexOf(x.id)];if(!m||!it)return x;return Object.assign({},x,{ar:m[0]+' '+m[1].ar+': '+it[0],en:m[0]+' '+m[1].en+': '+it[1]})}
+function weekMenu(){const td=dnum(shf(todayKey()));return MENUS[menuIdx(todayKey())].map((row,i)=>`<div class="meal"><b>${DAYN[S.lang][i]}${i===td?' ⭐':''}</b><br>${MI.map((id,j)=>row[j]?(i===6&&id==='ln'?'🎉':MT[id][0])+' '+row[j][S.lang==='ar'?0:1]:'').filter(Boolean).join('<br>')}</div>`).join('')}
 function build(base,k){const fri=new Date(k+'T00:00:00').getDay()===5;const pt=prayerTimes(k);const pr=PR.map(([id,n])=>({id:'p_'+id,tm:pt[id],ar:'🕌 '+(id==='dhuhr'&&fri?'صلاة الجمعة':n.ar),en:'🕌 '+(id==='dhuhr'&&fri?'Jumu’ah prayer':n.en)}));return base.map(x=>menuTask(x,k)).concat(pr).sort((a,b)=>sk(a.tm)<sk(b.tm)?-1:1)}
-const tasksFor=k=>build(isSat(k)?SAT:WK,k);
+const tasksFor=k=>build(isSat(shf(k))?SAT:WK,k);
 let S=load(),tab='today',_pop=null,_first=true;
-function def(){return{lang:'ar',theme:'auto',po:{fajr:0,dhuhr:3,asr:0,maghrib:3,isha:0},p:{name:'',h:165,sw:70,tw:65,sd:todayKey(),nd:30},days:{},w:[],gym:{on:false,ex:[],sp:[]}}}
+function def(){return{lang:'ar',theme:'auto',po:{fajr:0,dhuhr:3,asr:0,maghrib:3,isha:0},p:{name:'',h:165,sw:70,tw:65,sd:todayKey(),nd:30},menuSel:'auto',skip:[],days:{},w:[],gym:{on:false,ex:[],sp:[]}}}
 function load(){try{const r=localStorage.getItem('plan-v2')||localStorage.getItem('plan-v1');if(r)return Object.assign(def(),JSON.parse(r))}catch(e){}return def()}
 function save(){try{localStorage.setItem('plan-v2',JSON.stringify(S))}catch(e){toast(t('full'))}}
 const t=k=>TX[S.lang][k];
 const L=o=>o[S.lang];
 const D=k=>S.days[k||todayKey()]||(S.days[k||todayKey()]={done:[],burn:'',steps:'',note:''});
 const ratio=k=>{const d=S.days[k];return d?d.done.length/tasksFor(k).length:0};
-function dayNum(){const a=new Date(S.p.sd+'T00:00:00'),b=new Date(todayKey()+'T00:00:00');return Math.max(1,Math.round((b-a)/864e5)+1)}
+function dayNum(){const a=new Date(S.p.sd+'T00:00:00'),b=new Date(todayKey()+'T00:00:00'),ex=(S.skip||[]).filter(x=>x>=S.p.sd&&x<=todayKey()).length;return Math.max(1,Math.round((b-a)/864e5)+1-ex)}
 function curW(){return S.w.length?S.w[S.w.length-1].w:+S.p.sw}
-function streak(){let n=0,d=new Date();if(ratio(dk(d))<.7)d.setDate(d.getDate()-1);while(ratio(dk(d))>=.7){n++;d.setDate(d.getDate()-1)}return n}
+function streak(){let n=0,d=new Date(),g=0;while(g++<500){const k=dk(d);if(!isSk(k)){if(ratio(k)>=.7)n++;else if(k!==todayKey())break}d.setDate(d.getDate()-1)}return n}
 function verdict(){
  if(S.w.length<2)return['v-mid',t('first')];
  const l=S.w[S.w.length-1].w,p=S.w[S.w.length-2].w,d=p-l;
@@ -285,18 +318,18 @@ function ring(n,tot){const r=72,c=2*Math.PI*r,f=Math.min(1,n/tot);
  return `<svg width="168" height="168" viewBox="0 0 168 168"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fe0b5"/><stop offset="1" stop-color="#e9c46a"/></linearGradient></defs><circle cx="84" cy="84" r="81" fill="none" stroke="rgba(233,196,106,.4)" stroke-width="1.6" stroke-dasharray="1 7" stroke-linecap="round"/><circle cx="84" cy="84" r="${r}" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="12"/><circle class="arc${_first?' a':''}" cx="84" cy="84" r="${r}" fill="none" stroke="url(#rg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-f)}" style="--c:${c};filter:drop-shadow(0 0 7px rgba(63,224,181,.5))"/></svg>`}
 function weekStrip(){let h='';const names=S.lang==='ar'?['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
  for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dk(d),r=Math.round(ratio(k)*100);
-  h+=`<div class="wd ${i===0?'t':''}">${names[d.getDay()]}<i style="background:conic-gradient(var(--mint) ${r}%,var(--ring) 0)"><span>${d.getDay()===6?'🎉':d.getDate()}</span></i></div>`}
+  h+=`<div class="wd ${i===0?'t':''}">${names[d.getDay()]}<i style="background:conic-gradient(var(--mint) ${r}%,var(--ring) 0)"><span>${isSk(k)?'⏸':isSat(shf(k))?'🎉':d.getDate()}</span></i></div>`}
  return `<div class="week">${h}</div>`}
-function vToday(){
+function vToday0(){
  const n=dayNum(),tot=+S.p.nd||30,k=todayKey(),d=D(),list=tasksFor(k),dn=d.done.filter(x=>list.some(y=>y.id===x)).length;
  const lost=(+S.p.sw-curW()).toFixed(1),togo=Math.max(0,curW()-S.p.tw).toFixed(1);
  const bmi=(curW()/Math.pow(S.p.h/100,2)).toFixed(1),hr=new Date().getHours(),gr=hr<12?'g1':hr<18?'g2':'g3',sk=streak();
  return `<div class="hero"><div class="g">${t(gr)} ${esc(S.p.name)} ${sk?'· 🔥 '+sk+' '+t('streak'):''}</div><div class="r"><div class="ring">${ring(Math.min(n,tot),tot)}<div class="c"><b>${Math.min(n,tot)}</b><span>${t('of')} ${tot}</span></div></div>
  <div class="hs"><div><b>${Math.max(0,tot-n)}</b><span>${t('left')}</span></div><div><b>${lost}</b><span>${t('lost')}</span></div><div><b>${togo}</b><span>${t('togo')}</span></div></div></div></div>
  ${weekStrip()}${finCard()}${repCard()}${gymToday()}
- ${isSat(k)?`<div class="free"><b>${t('freeT')}</b><p>${t('freeD')}</p></div>`:''}
- <div class="card"><h2>${t('tasks')} · ${dn}/${list.length}</h2><div class="bar"><i style="width:${dn/list.length*100}%"></i></div>
- ${list.map(x=>`<div class="task ${d.done.includes(x.id)?'on':''}${x.id===_pop?' pop':''}" onclick="tg('${x.id}')"><div class="chk">${d.done.includes(x.id)?'✓':''}</div><div class="tx">${L(x)}</div><div class="tm">${x.tm}</div></div>`).join('')}</div>
+ ${isSat(shf(k))&&!isSk(k)?`<div class="free"><b>${t('freeT')}</b><p>${t('freeD')}</p></div>`:''}
+ <!--T--><div class="card"><h2>${t('tasks')} · ${dn}/${list.length}</h2><div class="bar"><i style="width:${dn/list.length*100}%"></i></div>
+ ${list.map(x=>`<div class="task ${d.done.includes(x.id)?'on':''}${x.id===_pop?' pop':''}" onclick="tg('${x.id}')"><div class="chk">${d.done.includes(x.id)?'✓':''}</div><div class="tx">${L(x)}</div><div class="tm">${x.tm}</div></div>`).join('')}</div><!--/T-->
  <div class="card"><h2>${t('log')}</h2><div class="row"><div><label>🔥 ${t('burn')}</label><input id="bn" type="number" inputmode="numeric" value="${d.burn}" onchange="sd('burn',this.value)"></div><div><label>👟 ${t('steps')}</label><input id="st" type="number" inputmode="numeric" value="${d.steps}" onchange="sd('steps',this.value)"></div></div>
  <div style="margin-top:12px"><label>😴 ${t('sleepH')}</label><input type="number" step="0.5" min="0" max="24" inputmode="decimal" value="${d.sleep||''}" onchange="sd('sleep',this.value);render()"></div>${sleepNote(d.sleep)}
  <button class="btn g" style="width:100%;margin-top:12px" onclick="ph()">${t('paste')}</button>
@@ -307,6 +340,7 @@ function chartSvg(){
  const xy=pts.map((p,i)=>[8+i*(W-16)/(pts.length-1),8+(mx-p.w)/(mx-mn)*(H-16)]);
  const ty=8+(mx-S.p.tw)/(mx-mn)*(H-16);
  return `<div class="card"><h2>${t('chart')}</h2><svg viewBox="0 0 ${W} ${H}" width="100%"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".28"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs><line x1="0" x2="${W}" y1="${ty}" y2="${ty}" stroke="var(--amb)" stroke-dasharray="4 4"/><polygon points="${xy[0][0]},${H} ${xy.map(p=>p.join(',')).join(' ')} ${xy[xy.length-1][0]},${H}" fill="url(#ag)"/><polyline points="${xy.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${xy.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="var(--acc)" stroke="var(--solid)" stroke-width="2"/>`).join('')}</svg></div>`}
+function vToday(){let h=vToday0();if(isSk(todayKey()))h=h.replace(/<!--T-->[\s\S]*?<!--\/T-->/,`<div class="card"><h2>⏸ ${t('skipT')}</h2><p class="note" style="margin:0">${t('skipD')}</p></div>`);return h+`<button class="btn g" style="width:100%" onclick="tgSkip()">${isSk(todayKey())?'↩ '+t('skipUndo'):'⏸ '+t('skipB')}</button>`}
 function vWeight(){
  const [c,m]=verdict();
  return `<div class="card"><h2>⚖️ ${t('weigh')}</h2><div class="row"><input id="nw" type="number" step="0.1" inputmode="decimal" value="${curW()}"><button class="btn" onclick="addW()">${t('save')}</button></div>
@@ -337,27 +371,27 @@ let _wo=0,_rm='w',_go={},_gx=[],_nn='',_ni='',_fx=null;
 const uid=()=>Math.random().toString(36).slice(2,8),dnum=k=>new Date(k+'T00:00:00').getDay();
 const exById=id=>S.gym.ex.find(e=>e.id===id);
 const cyc=()=>{const g=S.gym;if(!g.cy){g.cy=g.sp.map(x=>x.id);if(g.sp.length)while(g.cy.length<7)g.cy.push('r')}return g.cy};
-const gymFor=k=>{if(!S.gym.on||!S.gym.start)return[];const c=cyc();if(!c.length)return[];const df=Math.round((new Date(k+'T00:00:00')-new Date(S.gym.start+'T00:00:00'))/864e5);if(df<0)return[];const id=c[df%c.length];return id==='r'?[]:S.gym.sp.filter(x=>x.id===id)};
+const gymFor=k=>{if(!S.gym.on||!S.gym.start||isSk(k))return[];const c=cyc();if(!c.length)return[];const df=Math.round((new Date(k+'T00:00:00')-new Date(S.gym.start+'T00:00:00'))/864e5)-(S.skip||[]).filter(x=>x>=S.gym.start&&x<k).length;if(df<0)return[];const id=c[df%c.length];return id==='r'?[]:S.gym.sp.filter(x=>x.id===id)};
 function gd(k){const d=D(k);return d.g||(d.g={done:[],sets:{}})}
 function lastW(id,k){const ks=Object.keys(S.days).filter(x=>x<k&&S.days[x].g&&(S.days[x].g.sets[id]||[]).length).sort();return ks.length?S.days[ks[ks.length-1]].g.sets[id].slice(-1)[0]:0}
 function wsel(v){v=+v;const a=[];for(let w=0;w<=250;w+=2.5)a.push(w);if(!a.includes(v)){a.push(v);a.sort((x,y)=>x-y)}return a.map(w=>`<option value="${w}"${w===v?' selected':''}>${w}</option>`).join('')}
 function wkRange(o){const d=new Date();d.setDate(d.getDate()-d.getDay()+o*7);const a=[];for(let i=0;i<7;i++){const x=new Date(d);x.setDate(d.getDate()+i);a.push(dk(x))}return a}
 function moRange(o){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+o);const m=d.getMonth(),a=[];while(d.getMonth()===m){a.push(dk(d));d.setDate(d.getDate()+1)}return a}
-function finRange(){const a=[],d=new Date(S.p.sd+'T00:00:00');for(let i=0;i<(+S.p.nd||30);i++){a.push(dk(d));d.setDate(d.getDate()+1)}return a}
+function finRange(){const a=[],d=new Date(S.p.sd+'T00:00:00');let c=0,g=0;while(c<(+S.p.nd||30)&&g++<800){const k=dk(d);a.push(k);if(!isSk(k))c++;d.setDate(d.getDate()+1)}return a}
 const repKs=()=>_rm==='w'?wkRange(_wo):_rm==='m'?moRange(_wo):finRange();
 function gymStats(ks,past,fin){let sess=0,sets=0;const best={},first={},prev={};
  Object.keys(S.days).sort().forEach(k=>{const g=S.days[k].g;if(!g)return;const inr=ks.includes(k);for(const id in g.sets)g.sets[id].forEach(w=>{w=+w;if(inr){sets++;if(w>(best[id]||0))best[id]=w;if(first[id]==null)first[id]=w}else if(k<ks[0]&&w>(prev[id]||0))prev[id]=w});if(inr&&(g.done.length||Object.values(g.sets).some(a=>a.length)))sess++});
  const lifts=Object.keys(best).filter(exById).map(id=>({n:exById(id).name,b:best[id],d:fin?best[id]-first[id]:prev[id]!=null?best[id]-prev[id]:null})).sort((a,b)=>b.b-a.b);
  return{sess,sets,planned:past.filter(k=>gymFor(k).length).length,lifts}}
-function perStats(ks,fin){const tk=todayKey(),ok=k=>k<=tk&&k>=S.p.sd,past=ks.filter(ok);
+function perStats(ks,fin){const tk=todayKey(),ok=k=>k<=tk&&k>=S.p.sd&&!isSk(k),past=ks.filter(ok);
  const num=f=>past.map(k=>parseFloat((S.days[k]||{})[f])).filter(v=>v>0),av=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
  const rs=ks.map(k=>ok(k)?ratio(k):0),pr=past.map(ratio),inW=S.w.filter(x=>ks.includes(x.d)),prev=S.w.filter(x=>x.d<ks[0]),pw=prev.length?prev[prev.length-1].w:+S.p.sw;
- let bi=-1,bv=0,b=0,c=0;rs.forEach((v,i)=>{if(v>bv){bv=v;bi=i}if(v>=.7){c++;b=Math.max(b,c)}else c=0});
- return{ks,past,rs,bi,best:b,pct:Math.round(av(pr)*100),good:pr.filter(v=>v>=.7).length,steps:Math.round(av(num('steps'))),sleep:av(num('sleep')),burn:Math.round(num('burn').reduce((x,y)=>x+y,0)),dw:inW.length?inW[inW.length-1].w-pw:null,gym:S.gym.on?gymStats(ks,past,fin):null}}
+ let bi=-1,bv=0,b=0,c=0;rs.forEach((v,i)=>{if(v>bv){bv=v;bi=i}if(v>=.7){c++;b=Math.max(b,c)}else if(!isSk(ks[i]))c=0});
+ return{ex:ks.filter(k=>isSk(k)&&k<=tk).length,ks,past,rs,bi,best:b,pct:Math.round(av(pr)*100),good:pr.filter(v=>v>=.7).length,steps:Math.round(av(num('steps'))),sleep:av(num('sleep')),burn:Math.round(num('burn').reduce((x,y)=>x+y,0)),dw:inW.length?inW[inW.length-1].w-pw:null,gym:S.gym.on?gymStats(ks,past,fin):null}}
 function rangeTxt(ks,m){const l=S.lang==='ar'?'ar-AE':'en-GB',f=k=>new Date(k+'T00:00:00').toLocaleDateString(l,{day:'numeric',month:'short'});return m==='m'?new Date(ks[0]+'T00:00:00').toLocaleDateString(l,{month:'long',year:'numeric'}):f(ks[0])+' – '+f(ks[ks.length-1])}
 function repItems(r,m){const a=[['✅',t('goodD'),r.good+'/'+r.past.length],['👟',t('aSteps'),r.steps?r.steps.toLocaleString('en'):'—'],['😴',t('aSleep'),r.sleep?r.sleep.toFixed(1):'—'],['🔥',t('burnT'),r.burn||'—'],['⚖️',t('wchg'),r.dw==null?'—':(r.dw>0?'+':'')+r.dw.toFixed(1)+' '+t('kg')],
  m==='f'?['🏆',t('streakB'),r.best]:['⭐',t('bestD'),r.bi>=0?(m==='m'?new Date(r.ks[r.bi]+'T00:00:00').getDate():SH[S.lang][dnum(r.ks[r.bi])]):'—']];
- if(r.gym)a.push(['🏋️',t('gSess'),r.gym.sess+'/'+Math.max(r.gym.planned,r.gym.sess)],['💪',t('gSets'),r.gym.sets]);return a}
+ a.push(['⏸',t('skipN'),r.ex]);if(r.gym)a.push(['🏋️',t('gSess'),r.gym.sess+'/'+Math.max(r.gym.planned,r.gym.sess)],['💪',t('gSets'),r.gym.sets]);return a}
 function repMsg(r){return !r.past.length||!r.rs.some(v=>v>0)?t('rm0'):r.pct>=85?t('rm1'):r.pct>=60?t('rm2'):r.pct>=35?t('rm3'):t('rm4')}
 function repCard(){const r=perStats(wkRange(0));return `<div class="card rc" onclick="rp(0,'w')"><div style="flex:1"><b>📊 ${t('rep')}</b><div class="mb">${r.rs.map(v=>`<i style="height:${Math.max(14,v*100)}%;${v>=.7?'background:var(--mint)':''}"></i>`).join('')}</div></div><div class="pc">${r.pct}%</div></div>`}
 function finCard(){return dayNum()>=(+S.p.nd||30)?`<div class="free" style="cursor:pointer" onclick="rp(0,'f')"><b>${t('finT')}</b><p>${t('finD')}</p></div>`:''}
@@ -393,14 +427,14 @@ async function rpShare(){const m=_rm,ks=repKs(),r=perStats(ks,m==='f'),ar=S.lang
  const b=await new Promise(z=>c.toBlob(z,'image/png')),f=new File([b],'report.png',{type:'image/png'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='report.png';a.click();toast(t('saved'))}
-function gtg(id){const g=gd(todayKey()),i=g.done.indexOf(id);i<0?g.done.push(id):g.done.splice(i,1);_pop=i<0?id:null;save();render()}
-function gsn(id,n){const g=gd(todayKey()),a=g.sets[id]||[],b=a.length?a[a.length-1]:lastW(id,todayKey());while(a.length<n)a.push(b);a.length=n;g.sets[id]=a;_go[id]=1;save();render()}
-function gsw(id,i,v){gd(todayKey()).sets[id][i]=+v;save()}
+function gtg(id){const g=gd(todayKey()),i=g.done.indexOf(id);i<0?g.done.push(id):g.done.splice(i,1);if(i<0&&g.sets[id]===undefined)g.sets[id]=gsets(id,todayKey());_pop=i<0?id:null;save();render()}
+function gsn(id,n){const g=gd(todayKey()),a=gsets(id,todayKey()).slice(),b=a.length?a[a.length-1]:lastW(id,todayKey());while(a.length<n)a.push(b);a.length=n;g.sets[id]=a;_go[id]=1;save();render()}
+function gsw(id,i,v){const k=todayKey(),g=gd(k);if(g.sets[id]===undefined)g.sets[id]=gsets(id,k);g.sets[id][i]=+v;save()}
 function gto(id){_go[id]=!_go[id];render()}
 function gymCard(s,gl){const ids=s.ex.filter(exById),dn=ids.filter(i=>gl.done.includes(i)).length;
- return `<div class="card"><h2>${esc(s.name)} · ${dn}/${ids.length}</h2><div class="bar"><i style="width:${ids.length?dn/ids.length*100:0}%"></i></div>${ids.map(id=>{const e=exById(id),a=gl.sets[id]||[],on=gl.done.includes(id);
+ return `<div class="card"><h2>${esc(s.name)} · ${dn}/${ids.length}</h2><div class="bar"><i style="width:${ids.length?dn/ids.length*100:0}%"></i></div>${ids.map(id=>{const e=exById(id),a=gsets(id,todayKey()),on=gl.done.includes(id);
  return `<div class="gx"><div class="gr" onclick="gto('${id}')"><div class="gi">${e.img?`<img src="${e.img}" alt="">`:'🏋️'}</div><div class="tx"><b>${esc(e.name)}</b><div class="sub">${a.length?a.length+' '+t('setN')+' · '+Math.max(...a)+' '+t('kgU'):t('setsN')}</div></div><button class="chk big ${on?'on':''}${id===_pop?' pop':''}" onclick="event.stopPropagation();gtg('${id}')">${on?'✓':''}</button></div>
- ${_go[id]?`<div class="gs"><label>${t('setsN')}</label><select onchange="gsn('${id}',+this.value)">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}"${n===a.length?' selected':''}>${n}</option>`).join('')}</select>${a.map((w,i)=>`<div class="st"><span>${t('setN')} ${i+1}</span><select onchange="gsw('${id}',${i},this.value)">${wsel(w)}</select><em>${t('kgU')}</em></div>`).join('')}</div>`:''}</div>`}).join('')}</div>`}
+ ${_go[id]?`<div class="gs"><label>${t('setsN')}</label><select onchange="gsn('${id}',+this.value)">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}"${n===a.length?' selected':''}>${n}</option>`).join('')}</select>${a.map((w,i)=>`<div class="st"><span>${t('setN')} ${i+1}</span><select onchange="gsw('${id}',${i},this.value)">${wsel(w)}</select><input type="text" inputmode="decimal" placeholder="${t('anyN')}" onchange="gsx('${id}',${i},this.value)"><em>${t('kgU')}</em></div>`).join('')}</div>`:''}</div>`}).join('')}</div>`}
 function vGym(){const g=S.gym,k=todayKey();
  if(!g.ex.length||!g.sp.length||!g.start)return `<div class="card"><h2>🏋️ ${t('gym')}</h2><p class="note" style="margin:0 0 12px">${t('noGym')}</p><button class="btn" onclick="tab='set';render();scrollTo(0,0)">${t('goSet')}</button></div>`;
  const sc=gymFor(k),ex=g.sp.filter(s=>_gx.includes(s.id)&&!sc.includes(s)),gl=gd(k),td=new Date().getDay();let h='';
@@ -431,8 +465,8 @@ function gymSet(){const g=S.gym;let h=`<div class="card"><div class="sh" style="
  <div class="row" style="margin-top:12px"><button class="btn g" onclick="gaw()">+ ${t('addW')}</button><button class="btn g" onclick="gar()">+ ${t('addR')}</button></div>
  <label style="margin-top:14px">${t('startD')}</label><input type="date" value="${g.start||''}" onchange="gst(this.value)"><p class="note">${t('cyl')} ${cyc().length}</p>`;
  return h+'</div>'}
-function planParts(){return[[t('forb'),FORB.map(m=>`<div class="li"><s>${m[0]}</s><span>${L(m[1])}</span></div>`).join('')],[t('satT'),FREE.map(m=>`<div class="li"><s>${m[0]}</s><span>${L(m[1])}</span></div>`).join('')],[t('meals'),weekMenu()+`<p class="note">${t('sleepT')}</p>`],[t('sched'),build(WK,todayKey()).map(x=>`<div class="task" style="cursor:default"><div class="tx">${L(x)}</div><div class="tm">${x.tm}</div></div>`).join('')]]}
-function planSet(){return `<div class="card"><h2>📋 ${t('plans')}</h2>${planParts().map(p=>`<details><summary>${p[0]}</summary>${p[1]}</details>`).join('')}<button class="btn g" style="width:100%;margin-top:14px" onclick="rp(0,'f')">${t('finT')}</button></div>`}
+function planParts(){return[[t('forb'),FORB.map(m=>`<div class="li"><s>${m[0]}</s><span>${L(m[1])}</span></div>`).join('')],[t('satT'),FREE.map(m=>`<div class="li"><s>${m[0]}</s><span>${L(m[1])}</span></div>`).join('')],[t('meals')+' · '+t('tblN')+' '+(menuIdx(todayKey())+1),weekMenu()+`<p class="note">${t('sleepT')}</p>`],[t('sched'),build(WK,todayKey()).map(x=>`<div class="task" style="cursor:default"><div class="tx">${L(x)}</div><div class="tm">${x.tm}</div></div>`).join('')]]}
+function planSet(){return `<div class="card"><h2>📋 ${t('plans')}</h2><label>${t('menuT')}</label><select onchange="smn(this.value)"><option value="auto"${S.menuSel==='auto'||S.menuSel==null?' selected':''}>${t('menuAuto')}</option>${MENUS.map((_,i)=>`<option value="${i}"${S.menuSel===i?' selected':''}>${t('tblN')} ${i+1}</option>`).join('')}</select><p class="note" style="margin:6px 0 10px">${t('menuCur')} ${menuIdx(todayKey())+1}</p>${planParts().map(p=>`<details><summary>${p[0]}</summary>${p[1]}</details>`).join('')}<button class="btn g" style="width:100%;margin-top:14px" onclick="rp(0,'f')">${t('finT')}</button></div>`}
 function vPlan(){return planParts().map(p=>`<div class="card"><h2>${p[0]}</h2>${p[1]}</div>`).join('')}
 function render(){
  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';document.title=S.lang==='ar'?'خطتي':'My Plan';
