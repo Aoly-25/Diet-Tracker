@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>خطتي | My Plan</title>
+<meta name="claude:search" content="Bilingual Arabic/English weight-loss and daily routine tracker for iPhone and iPad. Big day counter toward a goal, daily checklist, a weekly Saturday free day, calories-burned entry, weekly weigh-ins with a chart and feedback, light and dark modes. Similar to a habit tracker or diet app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="خطتي">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💪</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap">
+<style>
+:root{--bg:#f2f4fb;--card:#fff;--ink:#0f1730;--mute:#667090;--line:#e4e8f4;--acc:#4f46e5;--acc2:#7c3aed;--mint:#10b981;--amb:#f59e0b;--bad:#ef4444;--ring:#e4e8f4;--sh:0 8px 24px rgba(40,50,110,.10);--bar:rgba(255,255,255,.82);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#080c1a;--card:#121a33;--ink:#eef1ff;--mute:#94a0c8;--line:#202b4d;--acc:#7b83ff;--acc2:#a78bfa;--mint:#34d399;--amb:#fbbf24;--bad:#f87171;--ring:#202b4d;--sh:0 8px 24px rgba(0,0,0,.4);--bar:rgba(18,26,51,.85);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#080c1a;--card:#121a33;--ink:#eef1ff;--mute:#94a0c8;--line:#202b4d;--acc:#7b83ff;--acc2:#a78bfa;--mint:#34d399;--amb:#fbbf24;--bad:#f87171;--ring:#202b4d;--sh:0 8px 24px rgba(0,0,0,.4);--bar:rgba(18,26,51,.85);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',-apple-system,'Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.55}
+main{max-width:600px;margin:0 auto;padding:12px 16px 120px}
+button,input,textarea,select{font:inherit;color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;padding:6px 2px 14px}
+.top h1{margin:0;font-size:22px;font-weight:900;letter-spacing:-.2px}
+.sub{color:var(--mute);font-size:13px}
+.ib{display:flex;gap:8px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:14px;min-width:44px;height:44px;padding:0 12px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:var(--sh)}
+.hero{background:linear-gradient(145deg,var(--acc),var(--acc2));color:#fff;border-radius:30px;padding:22px 20px;box-shadow:0 14px 34px rgba(79,70,229,.35);margin-bottom:14px}
+.hero .g{font-size:14px;opacity:.85}
+.hero .r{display:flex;align-items:center;gap:18px;margin-top:8px}
+.ring{position:relative;width:150px;height:150px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ring b{font-size:54px;font-weight:900}
+.ring span{font-size:13px;opacity:.85;margin-top:4px}
+.hs{flex:1;display:grid;gap:10px}
+.hs div{background:rgba(255,255,255,.16);border-radius:16px;padding:9px 12px}
+.hs b{font-size:21px;font-weight:800;display:block;line-height:1.2}
+.hs span{font-size:12px;opacity:.85}
+.week{display:flex;justify-content:space-between;background:var(--card);border-radius:22px;padding:12px 10px;box-shadow:var(--sh);margin-bottom:14px}
+.wd{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--mute);flex:1}
+.wd i{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;font-weight:800;color:var(--ink);position:relative}
+.wd i::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--card);z-index:0}
+.wd i span{position:relative;z-index:1}
+.wd.t{color:var(--acc);font-weight:800}
+.card{background:var(--card);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
+.card h2{font-size:17px;margin:0 0 12px;font-weight:800}
+.free{background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;border-radius:24px;padding:16px 18px;margin-bottom:14px;box-shadow:0 12px 28px rgba(245,158,11,.35)}
+.free b{font-size:18px;display:block}
+.free p{margin:4px 0 0;font-size:14px;opacity:.95}
+.bar{height:10px;background:var(--ring);border-radius:8px;overflow:hidden;margin:0 0 8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--acc));border-radius:8px;transition:width .35s}
+.task{display:flex;align-items:center;gap:12px;padding:12px 8px;margin:0 -8px;border-radius:16px;cursor:pointer;transition:background .2s}
+.task:active{background:var(--bg)}
+.chk{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;transition:all .2s}
+.task.on .chk{background:var(--mint);border-color:var(--mint);transform:scale(1.08)}
+.tm{font-size:12px;color:var(--acc);font-weight:800;min-width:48px;background:var(--bg);border-radius:8px;text-align:center;padding:2px 0}
+.tx{flex:1}
+.task.on .tx{color:var(--mute);text-decoration:line-through}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:5px;font-weight:500}
+input,textarea,select{width:100%;background:var(--bg);border:1.5px solid transparent;border-radius:14px;padding:12px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--acc)}
+textarea{min-height:76px;resize:vertical}
+.btn{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:0;border-radius:14px;padding:12px 16px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(79,70,229,.3)}
+.btn.g{background:var(--bg);color:var(--acc);box-shadow:none}
+.wl{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.wl:first-of-type{border-top:0}
+.verdict{border-radius:16px;padding:12px 14px;margin-top:12px;font-weight:700}
+.v-ok{background:color-mix(in srgb,var(--mint) 18%,transparent);color:var(--mint)}
+.v-mid{background:color-mix(in srgb,var(--amb) 20%,transparent);color:var(--amb)}
+.v-bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.meal{padding:10px 0;border-top:1px solid var(--line)}
+.meal:first-of-type{border-top:0}
+.meal b{color:var(--acc)}
+.li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.li:first-of-type{border-top:0}
+.li s{text-decoration:none;flex:none}
+nav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:572px;margin:0 auto;background:var(--bar);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:26px;display:flex;padding:8px;box-shadow:var(--sh)}
+nav button{flex:1;background:none;border:0;border-radius:18px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;color:var(--mute);cursor:pointer;font-weight:500}
+nav button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-weight:800}
+nav .ic{font-size:20px}
+#toast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+#toast.s{opacity:1}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="toast"></div>
+<script>
+const WK=[
+{id:'wake',tm:'06:30',ar:'🌅 الاستيقاظ + كوب ماء',en:'🌅 Wake up + a glass of water'},
+{id:'bf',tm:'07:00',ar:'🍳 الفطور: بيض + خبز أسمر + خضار',en:'🍳 Breakfast: eggs + whole bread + veggies'},
+{id:'sn1',tm:'10:00',ar:'🍎 سناك: فاكهة وحدة',en:'🍎 Snack: one fruit'},
+{id:'ln',tm:'13:30',ar:'🍗 الغداء: بروتين مشوي + سلطة + رز قليل',en:'🍗 Lunch: grilled protein + salad + small rice'},
+{id:'sn2',tm:'16:00',ar:'🥛 سناك: لبن أو خيار/جزر',en:'🥛 Snack: yogurt or cucumber/carrot'},
+{id:'ex',tm:'17:00',ar:'🏃 رياضة 45 دقيقة (مشي سريع/كرة/سباحة)',en:'🏃 Exercise 45 min (brisk walk/sport/swim)'},
+{id:'dn',tm:'19:30',ar:'🥗 عشاء خفيف: شوربة أو بيض/جبنة قليلة الدسم + سلطة',en:'🥗 Light dinner: soup or eggs/low-fat cheese + salad'},
+{id:'wt',tm:'20:00',ar:'💧 شربت 8 أكواب ماء',en:'💧 Drank 8 glasses of water'},
+{id:'nos',tm:'—',ar:'🚫 بدون مشروبات غازية أو عصائر معلبة',en:'🚫 No soda or packaged juice'},
+{id:'scr',tm:'21:30',ar:'📵 إغلاق الشاشات',en:'📵 Screens off'},
+{id:'slp',tm:'22:00',ar:'😴 النوم (8–9 ساعات)',en:'😴 Sleep (8–9 hours)'}];
+const SAT=[
+{id:'wake',tm:'07:30',ar:'🌅 الاستيقاظ + كوب ماء',en:'🌅 Wake up + a glass of water'},
+{id:'wg',tm:'07:45',ar:'⚖️ الوزن: قبل الفطور وبعد الحمام',en:'⚖️ Weigh-in: before breakfast, after the bathroom'},
+{id:'bf',tm:'08:30',ar:'🍳 فطور عادي (نفس أيام الأسبوع)',en:'🍳 Normal breakfast (same as weekdays)'},
+{id:'fun',tm:'11:00',ar:'⚽ نشاط ممتع 60 دقيقة مع أصحابك أو أهلك',en:'⚽ 60 min of fun activity with friends or family'},
+{id:'fm',tm:'14:00',ar:'🎉 وجبة الفري: وجبة وحدة تحبها، طبق وحدة بدون إعادة',en:'🎉 Free meal: one meal you love, one plate, no seconds'},
+{id:'wt',tm:'18:00',ar:'💧 شربت 8 أكواب ماء',en:'💧 Drank 8 glasses of water'},
+{id:'dn',tm:'19:30',ar:'🥗 عشاء خفيف: شوربة أو سلطة + بروتين',en:'🥗 Light dinner: soup or salad + protein'},
+{id:'slp',tm:'22:00',ar:'😴 النوم (8–9 ساعات)',en:'😴 Sleep (8–9 hours)'}];
+const MEALS=[
+['🍳',{ar:'الفطور',en:'Breakfast'},{ar:'بيضتان مسلوقتان أو أومليت، شريحتان خبز أسمر، خيار وطماطم، لبنة قليلة الدسم',en:'2 eggs (boiled/omelette), 2 slices whole bread, cucumber & tomato, low-fat labneh'}],
+['🍎',{ar:'سناك الصباح',en:'Morning snack'},{ar:'تفاحة أو برتقالة أو موزة صغيرة',en:'An apple, orange or small banana'}],
+['🍗',{ar:'الغداء',en:'Lunch'},{ar:'دجاج أو لحم قليل الدسم مشوي بحجم كف اليد + سلطة كبيرة + ربع طبق رز أو بطاطا مسلوقة',en:'Grilled chicken or lean meat (palm-sized) + big salad + quarter plate rice or boiled potato'}],
+['🥛',{ar:'سناك العصر',en:'Afternoon snack'},{ar:'زبادي سادة أو خضار مقطعة أو حفنة مكسرات صغيرة',en:'Plain yogurt, cut veggies, or a small handful of nuts'}],
+['🥗',{ar:'العشاء',en:'Dinner'},{ar:'شوربة خضار أو بيض/جبنة قليلة الدسم/لبنة + سلطة، وبدون أكل بعد العشاء',en:'Veggie soup or eggs/low-fat cheese/labneh + salad, nothing after dinner'}]];
+const FREE=[
+['⚖️',{ar:'اوزن نفسك الصبح قبل الفطور وسجل الوزن في تبويب الوزن.',en:'Weigh yourself in the morning before breakfast and log it in the Weight tab.'}],
+['🎉',{ar:'وجبة وحدة بس حرة: اختر شي تحبه (برجر، بيتزا، حلى...) في وقت الغداء، طبق وحدة وبدون إعادة.',en:'ONE free meal only: pick something you love (burger, pizza, dessert...) at lunch, one plate, no seconds.'}],
+['🚫',{ar:'الفري يعني وجبة وليس يوم كامل. باقي الوجبات عادية، وبدون مشروبات غازية.',en:'Free means a meal, not a whole day. Other meals stay normal, and still no soda.'}],
+['⚽',{ar:'تحرك بشي تحبه: كرة، سباحة، دراجة، أو مشي طويل مع الأصحاب.',en:'Move with something you enjoy: football, swimming, cycling, or a long walk with friends.'}],
+['😴',{ar:'نام بدري عشان الأحد يبدأ بنشاط.',en:'Sleep early so Sunday starts strong.'}]];
+const FORB=[
+['🥤',{ar:'المشروبات الغازية والطاقة والعصائر المعلبة (الماء أو الشاي بدون سكر بدلها).',en:'Soda, energy drinks and packaged juice (water or unsweetened tea instead).'}],
+['🍟',{ar:'الأكل المقلي والوجبات السريعة والشيبس يومياً (مسموح مرة وحدة في وجبة السبت).',en:'Fried food, fast food and chips daily (allowed once in the Saturday free meal).'}],
+['🍰',{ar:'الحلويات والآيس كريم والمعجنات يومياً.',en:'Sweets, ice cream and pastries every day.'}],
+['🌙',{ar:'الأكل بعد العشاء، والسهر مع الأكل.',en:'Eating after dinner, and late-night snacking.'}],
+['🍽️',{ar:'تفويت الوجبات (خصوصاً الفطور) ثم الأكل بكثرة بعدها.',en:'Skipping meals (especially breakfast) then overeating later.'}],
+['💊',{ar:'حبوب التنحيف والشاي المنحف والمسهلات والأنظمة القاسية والتجويع. خطيرة على عمرك.',en:'Diet pills, slimming teas, laxatives, crash diets and starving. Dangerous at your age.'}],
+['📱',{ar:'الأكل أمام الشاشة، وأكل كميات كبيرة بسرعة.',en:'Eating in front of screens, and eating big portions fast.'}],
+['☕',{ar:'القهوة والمشروبات المحلاة بعد العصر (تخرب النوم).',en:'Coffee and sweet drinks after the afternoon (they wreck sleep).'}],
+['⚖️',{ar:'الوزن كل يوم. مرة وحدة بالأسبوع فقط.',en:'Weighing yourself daily. Once a week only.'}]];
+const TX={
+ar:{today:'اليوم',weight:'الوزن',plan:'الجدول',set:'الإعدادات',of:'من',left:'يوم باقي',lost:'كجم نزلت',togo:'كجم باقي',bmi:'مؤشر الكتلة',kg:'كجم',
+g1:'صباح الخير',g2:'مساء الخير',g3:'مساء النور',tasks:'مهام اليوم',streak:'أيام متتالية',
+freeT:'🎉 اليوم السبت: يوم فري',freeD:'استمتع، لكن بذكاء: وجبة حرة واحدة فقط. شوف تفاصيل اليوم في تبويب الجدول.',
+log:'سجل اليوم',burn:'السعرات المحروقة',steps:'الخطوات',note:'ملاحظات',paste:'📥 لصق من تطبيق الصحة',pasted:'تم تعبئة السعرات والخطوات',pfail:'ما لقيت أرقام في النسخ',
+weigh:'وزن هذا الأسبوع',save:'حفظ',hist:'سجل الأوزان',none:'ما في أوزان بعد. سجل وزنك الأسبوع الأول.',chart:'مسار الوزن',
+v1:'ممتاز! نزول صحي وثابت. كمل 💪',v2:'نزل شوي. ممتاز إنك مستمر، زد الحركة قليلاً.',v3:'ما في نزول هذا الأسبوع. راجع الأكل والنوم والماء وكمل، التغيير ياخذ وقت.',v4:'الوزن زاد شوي. عادي يصير، ارجع للخطة من اليوم.',v5:'النزول سريع أكثر من اللازم. لا تقلل الأكل، وخذ رأي الدكتور.',first:'بداية الرحلة. سجل وزنك كل أسبوع (يفضل السبت).',
+safe:'هدف آمن لعمرك: نزول 0.3–1 كجم بالأسبوع. لا تجوّع نفسك، وراجع دكتور أو أخصائي تغذية.',
+sched:'جدول اليوم',satT:'🎉 يوم السبت الفري',forb:'🚫 ممنوع تماماً',meals:'🍽️ الوجبات',sleepT:'نصيحة: المراهق يحتاج 8–10 ساعات نوم، والنوم الكافي يساعد على نزول الوزن.',
+prT:'أوقات الصلاة',prN:'الأوقات تقريبية لعجمان وتتغير على مدار السنة. عدّلها حسب تقويم مسجدك أو تطبيق الصلاة. يوم الجمعة يتحول الظهر إلى صلاة الجمعة تلقائياً.',prN2:'تُحسب أوقات الصلاة تلقائياً لعجمان كل يوم (طريقة الإمارات). إذا اختلف الوقت عن تقويم مسجدك، اكتب فرق الدقائق تحت كل صلاة (مثل 2 أو -1). يوم الجمعة يتحول الظهر إلى صلاة الجمعة.',prof:'معلوماتي',name:'الاسم',h:'الطول (سم)',sw:'وزن البداية',tw:'وزن الهدف',sd:'تاريخ البداية',nd:'عدد أيام الخطة',
+bk:'نسخة احتياطية ومزامنة',bkd:'انسخ الكود والصقه في تطبيق الملاحظات (iCloud) لتنقله لجهاز ثاني. للاستيراد الصق الكود هنا.',copy:'نسخ',imp:'استيراد',copied:'تم النسخ',imported:'تم الاستيراد',bad:'الكود غير صحيح',
+hs:'ربط تطبيق الصحة (Shortcuts)',hsd:'أنشئ اختصاراً في تطبيق الاختصارات: ابحث عن عينات الصحة (الطاقة النشطة اليوم) واحسب المجموع، وكذلك الخطوات. ثم نص بالشكل: السعرات,الخطوات (مثل 420,8300). ثم انسخه للحافظة وافتح رابط هذا التطبيق. بعدها اضغط زر اللصق في الرئيسية.'},
+en:{today:'Today',weight:'Weight',plan:'Plan',set:'Settings',of:'of',left:'days left',lost:'kg lost',togo:'kg to go',bmi:'BMI',kg:'kg',
+g1:'Good morning',g2:'Good afternoon',g3:'Good evening',tasks:'Today’s tasks',streak:'day streak',
+freeT:'🎉 It’s Saturday: free day',freeD:'Enjoy it, smartly: ONE free meal only. See today’s details in the Plan tab.',
+log:'Today’s log',burn:'Calories burned',steps:'Steps',note:'Notes',paste:'📥 Paste from Health shortcut',pasted:'Calories and steps filled in',pfail:'No numbers found in clipboard',
+weigh:'This week’s weight',save:'Save',hist:'Weight history',none:'No weigh-ins yet. Log your weight for week one.',chart:'Weight trend',
+v1:'Excellent! Healthy, steady loss. Keep going 💪',v2:'Slight drop. Great that you’re consistent. Add a bit more movement.',v3:'No loss this week. Check food, sleep and water, and keep going. Change takes time.',v4:'Weight went up a little. It happens. Get back on plan today.',v5:'Loss is faster than recommended. Don’t cut food further, and talk to your doctor.',first:'Journey started. Log your weight every week (Saturday is best).',
+safe:'A safe target for your age: lose 0.3–1 kg per week. Don’t starve yourself, and see a doctor or dietitian.',
+sched:'Daily schedule',satT:'🎉 Saturday free day',forb:'🚫 Completely off-limits',meals:'🍽️ Meals',sleepT:'Tip: teens need 8–10 hours of sleep, and enough sleep helps weight loss.',
+prT:'Prayer times',prN:'Times are approximate for Ajman and shift through the year. Adjust them from your mosque calendar or prayer app. On Fridays, Dhuhr becomes Jumu’ah automatically.',prN2:'Prayer times are calculated automatically for Ajman every day (UAE method). If a time differs from your mosque calendar, enter the minutes difference under each prayer (like 2 or -1). On Fridays, Dhuhr becomes Jumu’ah.',prof:'My info',name:'Name',h:'Height (cm)',sw:'Starting weight',tw:'Goal weight',sd:'Start date',nd:'Plan length (days)',
+bk:'Backup & sync',bkd:'Copy the code and paste it into Notes (iCloud) to move it to another device. To import, paste a code here.',copy:'Copy',imp:'Import',copied:'Copied',imported:'Imported',bad:'Invalid code',
+hs:'Link Health app (Shortcuts)',hsd:'In the Shortcuts app: Find Health Samples (Active Energy, today) and calculate the sum, same for Steps. Then a text like calories,steps (e.g. 420,8300). Copy it to the clipboard and open this app’s link. Then tap the paste button on Today.'}};
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const todayKey=()=>dk(new Date());
+const isSat=k=>new Date(k+'T00:00:00').getDay()===6;
+const PR=[['fajr',{ar:'صلاة الفجر',en:'Fajr prayer'}],['dhuhr',{ar:'صلاة الظهر',en:'Dhuhr prayer'}],['asr',{ar:'صلاة العصر',en:'Asr prayer'}],['maghrib',{ar:'صلاة المغرب',en:'Maghrib prayer'}],['isha',{ar:'صلاة العشاء',en:'Isha prayer'}]];
+const sk=x=>x==='—'?'20:00':x;
+const _pc={};
+function prayerTimes(k){const key=k+JSON.stringify(S.po);if(_pc[key])return _pc[key];
+ const R=Math.PI/180,sn=x=>Math.sin(x*R),cs=x=>Math.cos(x*R),LAT=25.41,LNG=55.44,TZ=4,fx=(x,n)=>((x%n)+n)%n;
+ const dt=new Date(k+'T00:00:00');let Y=dt.getFullYear(),M=dt.getMonth()+1;const dd=dt.getDate();
+ if(M<=2){Y--;M+=12}
+ const A=Math.floor(Y/100),B=2-A+Math.floor(A/4),JD=Math.floor(365.25*(Y+4716))+Math.floor(30.6001*(M+1))+dd+B-1524.5,D=JD-2451545;
+ const g=fx(357.529+0.98560028*D,360),q=fx(280.459+0.98564736*D,360),Lg=fx(q+1.915*sn(g)+0.02*sn(2*g),360),e=23.439-3.6e-7*D;
+ const RA=fx(Math.atan2(cs(e)*sn(Lg),cs(Lg))/R,360)/15,dec=Math.asin(sn(e)*sn(Lg))/R;
+ const EqT=fx(q/15-RA+12,24)-12,noon=12+TZ-LNG/15-EqT;
+ const T=a=>Math.acos(Math.max(-1,Math.min(1,(-sn(a)-sn(dec)*sn(LAT))/(cs(dec)*cs(LAT)))))/R/15;
+ const asrA=-Math.atan(1/(1+Math.tan(Math.abs(LAT-dec)*R)))/R;
+ const raw={fajr:noon-T(18.2),dhuhr:noon,asr:noon+T(asrA),maghrib:noon+T(0.833),isha:noon+T(18.2)};
+ const o={};for(const id in raw){const tt=fx(Math.round(raw[id]*60)+(S.po[id]||0),1440);o[id]=String(Math.floor(tt/60)).padStart(2,'0')+':'+String(tt%60).padStart(2,'0')}
+ return _pc[key]=o}
+function build(base,k){const fri=new Date(k+'T00:00:00').getDay()===5;const pt=prayerTimes(k);const pr=PR.map(([id,n])=>({id:'p_'+id,tm:pt[id],ar:'🕌 '+(id==='dhuhr'&&fri?'صلاة الجمعة':n.ar),en:'🕌 '+(id==='dhuhr'&&fri?'Jumu’ah prayer':n.en)}));return base.concat(pr).sort((a,b)=>sk(a.tm)<sk(b.tm)?-1:1)}
+const tasksFor=k=>build(isSat(k)?SAT:WK,k);
+let S=load(),tab='today';
+function def(){return{lang:'ar',theme:'auto',po:{fajr:0,dhuhr:3,asr:0,maghrib:3,isha:0},p:{name:'',h:165,sw:70,tw:65,sd:todayKey(),nd:30},days:{},w:[]}}
+function load(){try{const r=localStorage.getItem('plan-v2')||localStorage.getItem('plan-v1');if(r)return Object.assign(def(),JSON.parse(r))}catch(e){}return def()}
+function save(){try{localStorage.setItem('plan-v2',JSON.stringify(S))}catch(e){}}
+const t=k=>TX[S.lang][k];
+const L=o=>o[S.lang];
+const D=k=>S.days[k||todayKey()]||(S.days[k||todayKey()]={done:[],burn:'',steps:'',note:''});
+const ratio=k=>{const d=S.days[k];return d?d.done.length/tasksFor(k).length:0};
+function dayNum(){const a=new Date(S.p.sd+'T00:00:00'),b=new Date(todayKey()+'T00:00:00');return Math.max(1,Math.round((b-a)/864e5)+1)}
+function curW(){return S.w.length?S.w[S.w.length-1].w:+S.p.sw}
+function streak(){let n=0,d=new Date();if(ratio(dk(d))<.7)d.setDate(d.getDate()-1);while(ratio(dk(d))>=.7){n++;d.setDate(d.getDate()-1)}return n}
+function verdict(){
+ if(S.w.length<2)return['v-mid',t('first')];
+ const l=S.w[S.w.length-1].w,p=S.w[S.w.length-2].w,d=p-l;
+ if(d>1)return['v-bad',t('v5')];
+ if(d>=0.3)return['v-ok',t('v1')];
+ if(d>0)return['v-mid',t('v2')];
+ if(d>-0.3)return['v-mid',t('v3')];
+ return['v-bad',t('v4')]}
+function theme(){const dark=S.theme==='dark'||(S.theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.setAttribute('data-theme',dark?'dark':'light')}
+function ring(n,tot){const r=64,c=2*Math.PI*r,f=Math.min(1,n/tot);
+ return `<svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="${r}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="13"/><circle cx="75" cy="75" r="${r}" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-f)}"/></svg>`}
+function weekStrip(){let h='';const names=S.lang==='ar'?['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+ for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dk(d),r=Math.round(ratio(k)*100);
+  h+=`<div class="wd ${i===0?'t':''}">${names[d.getDay()]}<i style="background:conic-gradient(var(--mint) ${r}%,var(--ring) 0)"><span>${d.getDay()===6?'🎉':d.getDate()}</span></i></div>`}
+ return `<div class="week">${h}</div>`}
+function vToday(){
+ const n=dayNum(),tot=+S.p.nd||30,k=todayKey(),d=D(),list=tasksFor(k),dn=d.done.filter(x=>list.some(y=>y.id===x)).length;
+ const lost=(+S.p.sw-curW()).toFixed(1),togo=Math.max(0,curW()-S.p.tw).toFixed(1);
+ const bmi=(curW()/Math.pow(S.p.h/100,2)).toFixed(1),hr=new Date().getHours(),gr=hr<12?'g1':hr<18?'g2':'g3',sk=streak();
+ return `<div class="hero"><div class="g">${t(gr)} ${esc(S.p.name)} ${sk?'· 🔥 '+sk+' '+t('streak'):''}</div><div class="r"><div class="ring">${ring(Math.min(n,tot),tot)}<div class="c"><b>${Math.min(n,tot)}</b><span>${t('of')} ${tot}</span></div></div>
+ <div class="hs"><div><b>${Math.max(0,tot-n)}</b><span>${t('left')}</span></div><div><b>${lost}</b><span>${t('lost')}</span></div><div><b>${togo}</b><span>${t('togo')}</span></div></div></div></div>
+ ${weekStrip()}
+ ${isSat(k)?`<div class="free"><b>${t('freeT')}</b><p>${t('freeD')}</p></div>`:''}
+ <div class="card"><h2>${t('tasks')} · ${dn}/${list.length}</h2><div class="bar"><i style="width:${dn/list.length*100}%"></i></div>
+ ${list.map(x=>`<div class="task ${d.done.includes(x.id)?'on':''}" onclick="tg('${x.id}')"><div class="chk">${d.done.includes(x.id)?'✓':''}</div><div class="tx">${L(x)}</div><div class="tm">${x.tm}</div></div>`).join('')}</div>
+ <div class="card"><h2>${t('log')}</h2><div class="row"><div><label>🔥 ${t('burn')}</label><input id="bn" type="number" inputmode="numeric" value="${d.burn}" onchange="sd('burn',this.value)"></div><div><label>👟 ${t('steps')}</label><input id="st" type="number" inputmode="numeric" value="${d.steps}" onchange="sd('steps',this.value)"></div></div>
+ <button class="btn g" style="width:100%;margin-top:12px" onclick="ph()">${t('paste')}</button>
+ <label style="margin-top:12px">${t('note')}</label><textarea onchange="sd('note',this.value)">${esc(d.note)}</textarea><p class="note">BMI ${bmi}</p></div>`}
+function chartSvg(){
+ const pts=[{d:S.p.sd,w:+S.p.sw}].concat(S.w);if(pts.length<2)return'';
+ const ws=pts.map(p=>p.w),mn=Math.min(...ws,+S.p.tw)-1,mx=Math.max(...ws)+1,W=300,H=110;
+ const xy=pts.map((p,i)=>[8+i*(W-16)/(pts.length-1),8+(mx-p.w)/(mx-mn)*(H-16)]);
+ const ty=8+(mx-S.p.tw)/(mx-mn)*(H-16);
+ return `<div class="card"><h2>${t('chart')}</h2><svg viewBox="0 0 ${W} ${H}" width="100%"><line x1="0" x2="${W}" y1="${ty}" y2="${ty}" stroke="var(--amb)" stroke-dasharray="4 4"/><polyline points="${xy.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${xy.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--acc)"/>`).join('')}</svg></div>`}
+function vWeight(){
+ const [c,m]=verdict();
+ return `<div class="card"><h2>⚖️ ${t('weigh')}</h2><div class="row"><input id="nw" type="number" step="0.1" inputmode="decimal" value="${curW()}"><button class="btn" onclick="addW()">${t('save')}</button></div>
+ ${S.w.length?`<div class="verdict ${c}">${m}</div>`:`<div class="verdict v-mid">${m}</div>`}<p class="note">${t('safe')}</p></div>${chartSvg()}
+ <div class="card"><h2>${t('hist')}</h2>${S.w.length?S.w.slice().reverse().map((x,i,a)=>{const p=a[i+1]?a[i+1].w:+S.p.sw,d=(x.w-p).toFixed(1);return `<div class="wl"><span>${x.d}</span><b>${x.w} ${t('kg')} <span style="color:${d<=0?'var(--mint)':'var(--bad)'}">(${d>0?'+':''}${d})</span></b></div>`}).join(''):`<p class="note">${t('none')}</p>`}</div>`}
+function vPlan(){
+ return `<div class="card"><h2>${t('forb')}</h2>${FORB.map(m=>`<div class="li"><s>${m[0]}</s><span>${L(m[1])}</span></div>`).join('')}</div>
+ <div class="card"><h2>${t('satT')}</h2>${FREE.map(m=>`<div class="li"><s>${m[0]}</s><span>${L(m[1])}</span></div>`).join('')}</div>
+ <div class="card"><h2>${t('meals')}</h2>${MEALS.map(m=>`<div class="meal">${m[0]} <b>${L(m[1])}</b><br>${L(m[2])}</div>`).join('')}<p class="note">${t('sleepT')}</p></div>
+ <div class="card"><h2>${t('sched')}</h2>${build(WK,todayKey()).map(x=>`<div class="task" style="cursor:default"><div class="tx">${L(x)}</div><div class="tm">${x.tm}</div></div>`).join('')}</div>`}
+function vSet(){const p=S.p;
+ return `<div class="card"><h2>${t('prof')}</h2>
+ <div class="row"><div><label>${t('name')}</label><input value="${esc(p.name)}" onchange="sp('name',this.value)"></div><div><label>${t('h')}</label><input type="number" value="${p.h}" onchange="sp('h',+this.value)"></div>
+ <div><label>${t('sw')}</label><input type="number" step="0.1" value="${p.sw}" onchange="sp('sw',+this.value)"></div><div><label>${t('tw')}</label><input type="number" step="0.1" value="${p.tw}" onchange="sp('tw',+this.value)"></div>
+ <div><label>${t('sd')}</label><input type="date" value="${p.sd}" onchange="sp('sd',this.value)"></div><div><label>${t('nd')}</label><input type="number" value="${p.nd}" onchange="sp('nd',+this.value)"></div></div></div>
+ <div class="card"><h2>🕌 ${t('prT')}</h2><div class="row">${PR.map(([id,n])=>`<div><label>${L(n)} · ${prayerTimes(todayKey())[id]}</label><input type="number" inputmode="numeric" value="${S.po[id]}" onchange="spr('${id}',this.value)"></div>`).join('')}</div><p class="note">${t('prN2')}</p></div>
+ <div class="card"><h2>${t('hs')}</h2><p class="note" style="margin:0">${t('hsd')}</p></div>
+ <div class="card"><h2>${t('bk')}</h2><p class="note" style="margin:0 0 10px">${t('bkd')}</p><textarea id="bk">${esc(JSON.stringify(S))}</textarea>
+ <div class="row" style="margin-top:10px"><button class="btn g" onclick="cp()">${t('copy')}</button><button class="btn" onclick="im()">${t('imp')}</button></div></div>`}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('s');setTimeout(()=>e.classList.remove('s'),2000)}
+function tg(id){const d=D(),i=d.done.indexOf(id);i<0?d.done.push(id):d.done.splice(i,1);save();render()}
+function sd(k,v){D()[k]=v;save()}
+function sp(k,v){S.p[k]=v;save()}
+function spr(k,v){S.po[k]=parseInt(v)||0;save();render()}
+function addW(){const v=parseFloat(document.getElementById('nw').value);if(!v)return;const k=todayKey(),i=S.w.findIndex(x=>x.d===k);i>=0?S.w[i].w=v:S.w.push({d:k,w:v});S.w.sort((a,b)=>a.d<b.d?-1:1);save();render()}
+async function ph(){try{const s=await navigator.clipboard.readText(),p=s.includes('|')?s.split('|').map(x=>parseFloat(x.replace(/[^\d.]/g,''))):(s.match(/\d+(?:\.\d+)?/g)||[]).map(parseFloat);if(p.length<2||p.some(isNaN))throw 0;const d=D();d.burn=Math.round(p[0]);d.steps=Math.round(p[1]);save();render();toast(t('pasted'))}catch(e){toast(t('pfail'))}}
+function cp(){const e=document.getElementById('bk');e.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}try{navigator.clipboard&&navigator.clipboard.writeText(e.value);ok=true}catch(x){}toast(ok?t('copied'):t('bad'))}
+function im(){try{const o=JSON.parse(document.getElementById('bk').value);if(!o.p||!o.w)throw 0;S=Object.assign(def(),o);save();theme();render();toast(t('imported'))}catch(e){toast(t('bad'))}}
+function render(){
+ document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';document.title=S.lang==='ar'?'خطتي':'My Plan';
+ const dark=document.documentElement.getAttribute('data-theme')==='dark';
+ const h=`<div class="top"><div><h1>${S.lang==='ar'?'خطتي':'My Plan'}</h1><div class="sub">${new Date().toLocaleDateString(S.lang==='ar'?'ar-AE':'en-GB',{weekday:'long',day:'numeric',month:'long'})}</div></div><div class="ib"><button class="pill" onclick="S.theme=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';save();theme();render()">${dark?'☀️':'🌙'}</button><button class="pill" onclick="S.lang=S.lang==='ar'?'en':'ar';save();render()">${S.lang==='ar'?'EN':'عربي'}</button></div></div>`;
+ document.getElementById('app').innerHTML=h+({today:vToday,weight:vWeight,plan:vPlan,set:vSet}[tab])();
+ const nv=[['today','🏠'],['weight','⚖️'],['plan','📋'],['set','⚙️']];
+ document.getElementById('nav').innerHTML=nv.map(n=>`<button class="${tab===n[0]?'on':''}" onclick="tab='${n[0]}';render();scrollTo(0,0)"><span class="ic">${n[1]}</span>${t(n[0])}</button>`).join('')}
+theme();render();
+</script>
+</body>
+</html>
