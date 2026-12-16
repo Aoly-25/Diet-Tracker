@@ -148,6 +148,8 @@ details{border-top:1px solid var(--line);padding:4px 0}
 summary{cursor:pointer;font-weight:600;padding:8px 0;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"⌄";float:inline-end;color:var(--mute)}
+.swb{background:var(--ring);border:0;border-radius:10px;padding:3px 8px;font-size:12px;color:var(--mute);cursor:pointer;white-space:nowrap}
+.swb.mx{opacity:.45}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -166,7 +168,14 @@ const WK=[
 {id:'sn2',tm:'16:00',ar:'🥛 سناك: لبن أو خيار/جزر',en:'🥛 Snack: yogurt or cucumber/carrot'},
 {id:'ex',tm:'17:00',ar:'🏃 رياضة 45 دقيقة (مشي سريع/كرة/سباحة)',en:'🏃 Exercise 45 min (brisk walk/sport/swim)'},
 {id:'dn',tm:'19:30',ar:'🥗 عشاء خفيف: شوربة أو بيض/جبنة قليلة الدسم + سلطة',en:'🥗 Light dinner: soup or eggs/low-fat cheese + salad'},
-{id:'wt',tm:'20:00',ar:'💧 شربت 8 أكواب ماء',en:'💧 Drank 8 glasses of water'},
+{id:'w1',tm:'08:00',ar:'💧 كوب ماء 1 من 8',en:'💧 Glass of water 1 of 8'},
+{id:'w2',tm:'09:30',ar:'💧 كوب ماء 2 من 8',en:'💧 Glass of water 2 of 8'},
+{id:'w3',tm:'11:00',ar:'💧 كوب ماء 3 من 8',en:'💧 Glass of water 3 of 8'},
+{id:'w4',tm:'12:30',ar:'💧 كوب ماء 4 من 8',en:'💧 Glass of water 4 of 8'},
+{id:'w5',tm:'14:30',ar:'💧 كوب ماء 5 من 8',en:'💧 Glass of water 5 of 8'},
+{id:'w6',tm:'16:00',ar:'💧 كوب ماء 6 من 8',en:'💧 Glass of water 6 of 8'},
+{id:'w7',tm:'18:00',ar:'💧 كوب ماء 7 من 8',en:'💧 Glass of water 7 of 8'},
+{id:'w8',tm:'20:00',ar:'💧 كوب ماء 8 من 8',en:'💧 Glass of water 8 of 8'},
 {id:'nos',tm:'—',ar:'🚫 بدون مشروبات غازية أو عصائر معلبة',en:'🚫 No soda or packaged juice'},
 {id:'scr',tm:'21:30',ar:'📵 إغلاق الشاشات',en:'📵 Screens off'},
 {id:'slp',tm:'22:00',ar:'😴 النوم (8–9 ساعات)',en:'😴 Sleep (8–9 hours)'}];
@@ -176,7 +185,14 @@ const SAT=[
 {id:'bf',tm:'08:30',ar:'🍳 فطور عادي (نفس أيام الأسبوع)',en:'🍳 Normal breakfast (same as weekdays)'},
 {id:'fun',tm:'11:00',ar:'⚽ نشاط ممتع 60 دقيقة مع أصحابك أو أهلك',en:'⚽ 60 min of fun activity with friends or family'},
 {id:'fm',tm:'14:00',ar:'🎉 وجبة الفري: وجبة وحدة تحبها، طبق وحدة بدون إعادة',en:'🎉 Free meal: one meal you love, one plate, no seconds'},
-{id:'wt',tm:'18:00',ar:'💧 شربت 8 أكواب ماء',en:'💧 Drank 8 glasses of water'},
+{id:'w1',tm:'08:45',ar:'💧 كوب ماء 1 من 8',en:'💧 Glass of water 1 of 8'},
+{id:'w2',tm:'10:00',ar:'💧 كوب ماء 2 من 8',en:'💧 Glass of water 2 of 8'},
+{id:'w3',tm:'11:30',ar:'💧 كوب ماء 3 من 8',en:'💧 Glass of water 3 of 8'},
+{id:'w4',tm:'13:00',ar:'💧 كوب ماء 4 من 8',en:'💧 Glass of water 4 of 8'},
+{id:'w5',tm:'15:00',ar:'💧 كوب ماء 5 من 8',en:'💧 Glass of water 5 of 8'},
+{id:'w6',tm:'16:30',ar:'💧 كوب ماء 6 من 8',en:'💧 Glass of water 6 of 8'},
+{id:'w7',tm:'18:00',ar:'💧 كوب ماء 7 من 8',en:'💧 Glass of water 7 of 8'},
+{id:'w8',tm:'20:00',ar:'💧 كوب ماء 8 من 8',en:'💧 Glass of water 8 of 8'},
 {id:'dn',tm:'19:30',ar:'🥗 عشاء خفيف: شوربة أو سلطة + بروتين',en:'🥗 Light dinner: soup or salad + protein'},
 {id:'slp',tm:'22:00',ar:'😴 النوم (8–9 ساعات)',en:'😴 Sleep (8–9 hours)'}];
 const MEALS=[
@@ -230,6 +246,7 @@ Object.assign(TX.ar,{cnt:'عدد أيام التمرين في الأسبوع',st
 Object.assign(TX.ar,{seq:'ترتيب الدورة (أيام التمرين والراحة)',addW:'يوم تمرين',addR:'يوم راحة',cyl:'طول الدورة (أيام):',cycD:'رتّب أيام التمرين والراحة كما تبي بالأسهم. الترتيب يتكرر ورا بعض من تاريخ أول تمرين، والتواريخ تتحدث لحالها.'});Object.assign(TX.en,{seq:'Cycle order (workout and rest days)',addW:'Workout day',addR:'Rest day',cyl:'Cycle length (days):',cycD:'Arrange workout and rest days with the arrows. The order repeats back to back from the first workout date, and dates update automatically.'});
 Object.assign(TX.ar,{menuT:'جدول الأكل',menuAuto:'تلقائي (يتبدل كل شهر)',tblN:'جدول',menuCur:'الجدول الحالي:',anyN:'رقم'});Object.assign(TX.en,{menuT:'Meal table',menuAuto:'Auto (changes every month)',tblN:'Table',menuCur:'Current table:',anyN:'Any'});
 Object.assign(TX.ar,{skipB:'استثناء اليوم',skipUndo:'إلغاء الاستثناء',skipQ:'تستثني اليوم؟ كل شي يتأجل ليوم بعده: الجدول والأكل والتمرين وعدّاد الأيام.',skipT:'اليوم مستثنى',skipD:'ما راح يتحسب اليوم من خطتك. جدول اليوم والأكل والتمرين انتقلوا لبكرة، وعدّاد الأيام وقف.',skipN:'أيام مستثناة'});Object.assign(TX.en,{skipB:'Skip today',skipUndo:'Undo skip',skipQ:'Skip today? Everything shifts to the next day: schedule, meals, workout and day counter.',skipT:'Today is skipped',skipD:'Today will not count in your plan. Schedule, meals and workout moved to tomorrow, and the day counter paused.',skipN:'Skipped days'});
+Object.assign(TX.ar,{wakeT:'وقت الاستيقاظ',swMax:'وصلت للحد الأقصى من التبديل',swT:'بدّل الأكلة',swR:'رجّع الأكلة الأصلية',ntT:'الإشعارات',ntD:'ينبهك بوقت كل مهمة: الأكل، الماء، الرياضة، الصلاة.',ntOn:'تفعيل الإشعارات',ntOffB:'إيقاف',ntTest:'إشعار تجريبي',ntOkB:'تم تفعيل الإشعارات',ntNow:'حان وقتها الحين',ntNote:'الإشعارات تشتغل لما يكون التطبيق مفتوح أو شغال بالخلفية. على الآيفون ضيف التطبيق للشاشة الرئيسية أول، والنظام ممكن يوقف التطبيق بالخلفية.',ntDen:'الإشعارات محظورة، فعّلها من إعدادات الجهاز أو المتصفح.',ntUns:'جهازك أو متصفحك ما يدعم الإشعارات.'});Object.assign(TX.en,{wakeT:'Wake-up time',swMax:'Swap limit reached',swT:'Swap meal',swR:'Restore original meal',ntT:'Notifications',ntD:'Alerts you at each task time: meals, water, exercise, prayer.',ntOn:'Enable notifications',ntOffB:'Turn off',ntTest:'Test notification',ntOkB:'Notifications enabled',ntNow:'It is time now',ntNote:'Notifications work while the app is open or running in the background. On iPhone, add the app to your Home Screen first; the system may suspend it in the background.',ntDen:'Notifications are blocked. Enable them in device or browser settings.',ntUns:'Your device or browser does not support notifications.'});
 const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const todayKey=()=>dk(new Date());
 const isSat=k=>new Date(k+'T00:00:00').getDay()===6;
@@ -290,11 +307,33 @@ function gsx(id,i,v){const n=parseFloat(String(v).replace(/[٠-٩]/g,d=>'٠١٢�
 const isSk=k=>(S.skip||[]).includes(k);
 const shf=k=>{const d=new Date(k+'T00:00:00');d.setDate(d.getDate()-(S.skip||[]).filter(x=>x<k).length);return dk(d)};
 function tgSkip(){const k=todayKey();S.skip=S.skip||[];const i=S.skip.indexOf(k);if(i<0){if(!confirm(t('skipQ')))return;S.skip.push(k)}else S.skip.splice(i,1);save();render()}
-function menuTask(x,k){const m=MT[x.id],it=MENUS[menuIdx(k)][dnum(shf(k))][MI.indexOf(x.id)];if(!m||!it)return x;return Object.assign({},x,{ar:m[0]+' '+m[1].ar+': '+it[0],en:m[0]+' '+m[1].en+': '+it[1]})}
+const toM=s=>{const a=s.split(':');return +a[0]*60+ +a[1]},fromM=m=>{m=Math.min(1439,m);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const FIXED=['ln','fm','dn','ex','scr','slp'];
+function wakeShift(list,base,k){const w=(S.days[k]||{}).wake;if(!w)return list;const wm=toM(w),b0=base.find(x=>x.id==='wake'),t0=b0?toM(b0.tm):wm;
+ return list.map(x=>{if(x.id==='wake')return Object.assign({},x,{tm:w});if(FIXED.includes(x.id)||!/^\d\d:\d\d$/.test(x.tm))return x;const m=toM(x.tm);return m<wm?Object.assign({},x,{tm:fromM(wm+Math.max(0,m-t0))}):x})}
+function mealSrc(id,k){const j=MI.indexOf(id);if(j<0)return null;const n=((S.days[k]||{}).sw||{})[id]||0,T=MENUS.length,cur=menuIdx(k),wd=dnum(shf(k));
+ if(n>0&&n<T){const it=MENUS[(cur+n)%T][wd][j];if(it)return it}
+ if(n>=T){for(let o=1;o<7;o++){const w2=(wd+o)%7,it=MENUS[cur][w2][j];if(it&&!(j===2&&w2===6))return it}}
+ return MENUS[cur][wd][j]}
+function swp(id){const d=D();d.sw=d.sw||{};if((d.sw[id]||0)>=MENUS.length)return toast(t('swMax'));d.sw[id]=(d.sw[id]||0)+1;save();render()}
+function swr(id){const d=D();if(d.sw)d.sw[id]=0;save();render()}
+function swBtn(id,d){if(MI.indexOf(id)<0||id==='ex')return'';const n=(d.sw||{})[id]||0;return `<button class="swb${n>=MENUS.length?' mx':''}" onclick="event.stopPropagation();swp('${id}')" title="${t('swT')}">🔄${n?' '+n+'/'+MENUS.length:''}</button>${n?`<button class="swb" onclick="event.stopPropagation();swr('${id}')" title="${t('swR')}">↩</button>`:''}`}
+function setWake(v){D().wake=v;save();render()}
+const NS=(()=>{try{return JSON.parse(localStorage.getItem('plan-ns')||'{}')}catch(e){return{}}})();
+async function notify(ti,bo,tag){try{const r=await navigator.serviceWorker.getRegistration(),o={body:bo,icon:'icon-192.png',badge:'icon-192.png',tag:tag,lang:S.lang,dir:S.lang==='ar'?'rtl':'ltr'};if(r)r.showNotification(ti,o);else new Notification(ti,o)}catch(e){}}
+function ntCheck(){if(!S.nt||!('Notification' in window)||Notification.permission!=='granted')return;const k=todayKey();if(isSk(k))return;const now=new Date(),nm=now.getHours()*60+now.getMinutes(),dn=(S.days[k]||{done:[]}).done;
+ if(NS.d!==k){for(const q in NS)delete NS[q];NS.d=k}
+ tasksFor(k).forEach(x=>{if(!/^\d\d:\d\d$/.test(x.tm)||dn.includes(x.id)||NS[x.id])return;const df=nm-toM(x.tm);if(df>=0&&df<=10){NS[x.id]=1;try{localStorage.setItem('plan-ns',JSON.stringify(NS))}catch(e){}const p=L(x).split(': ');notify('⏰ '+p[0],p.length>1?p.slice(1).join(': '):t('ntNow'),k+x.id)}})}
+async function ntOn(){const r=await Notification.requestPermission();if(r==='granted'){S.nt=true;save();render();notify('🔔 '+t('ntT'),t('ntOkB'),'test')}else render()}
+function ntOff(){S.nt=false;save();render()}
+function ntTest(){notify('🔔 '+t('ntT'),t('ntOkB'),'test')}
+function ntSet(){const sup='Notification' in window,pm=sup?Notification.permission:'';return `<div class="card"><h2>🔔 ${t('ntT')}</h2><p class="note" style="margin:0 0 10px">${t('ntD')}</p>${!sup?`<p class="note">${t('ntUns')}</p>`:pm==='denied'?`<p class="note">${t('ntDen')}</p>`:S.nt&&pm==='granted'?`<div class="row"><button class="btn g" onclick="ntTest()">${t('ntTest')}</button><button class="btn g" onclick="ntOff()">${t('ntOffB')}</button></div>`:`<button class="btn" style="width:100%" onclick="ntOn()">${t('ntOn')}</button>`}<p class="note">${t('ntNote')}</p></div>`}
+function menuTask(x,k){const m=MT[x.id],it=mealSrc(x.id,k);if(!m||!it)return x;return Object.assign({},x,{ar:m[0]+' '+m[1].ar+': '+it[0],en:m[0]+' '+m[1].en+': '+it[1]})}
 function weekMenu(){const td=dnum(shf(todayKey()));return MENUS[menuIdx(todayKey())].map((row,i)=>`<div class="meal"><b>${DAYN[S.lang][i]}${i===td?' ⭐':''}</b><br>${MI.map((id,j)=>row[j]?(i===6&&id==='ln'?'🎉':MT[id][0])+' '+row[j][S.lang==='ar'?0:1]:'').filter(Boolean).join('<br>')}</div>`).join('')}
-function build(base,k){const fri=new Date(k+'T00:00:00').getDay()===5;const pt=prayerTimes(k);const pr=PR.map(([id,n])=>({id:'p_'+id,tm:pt[id],ar:'🕌 '+(id==='dhuhr'&&fri?'صلاة الجمعة':n.ar),en:'🕌 '+(id==='dhuhr'&&fri?'Jumu’ah prayer':n.en)}));return base.map(x=>menuTask(x,k)).concat(pr).sort((a,b)=>sk(a.tm)<sk(b.tm)?-1:1)}
+function build(base,k){const fri=new Date(k+'T00:00:00').getDay()===5;const pt=prayerTimes(k);const pr=PR.map(([id,n])=>({id:'p_'+id,tm:pt[id],ar:'🕌 '+(id==='dhuhr'&&fri?'صلاة الجمعة':n.ar),en:'🕌 '+(id==='dhuhr'&&fri?'Jumu’ah prayer':n.en)}));return wakeShift(base.map(x=>menuTask(x,k)),base,k).concat(pr).sort((a,b)=>sk(a.tm)<sk(b.tm)?-1:1)}
 const tasksFor=k=>build(isSat(shf(k))?SAT:WK,k);
 let S=load(),tab='today',_pop=null,_first=true;
+Object.values(S.days).forEach(d=>{const i=d.done.indexOf('wt');if(i>=0){d.done.splice(i,1);for(let n=1;n<=8;n++)if(!d.done.includes('w'+n))d.done.push('w'+n)}});
 function def(){return{lang:'ar',theme:'auto',po:{fajr:0,dhuhr:3,asr:0,maghrib:3,isha:0},p:{name:'',h:165,sw:70,tw:65,sd:todayKey(),nd:30},menuSel:'auto',skip:[],days:{},w:[],gym:{on:false,ex:[],sp:[]}}}
 function load(){try{const r=localStorage.getItem('plan-v2')||localStorage.getItem('plan-v1');if(r)return Object.assign(def(),JSON.parse(r))}catch(e){}return def()}
 function save(){try{localStorage.setItem('plan-v2',JSON.stringify(S))}catch(e){toast(t('full'))}}
@@ -329,8 +368,8 @@ function vToday0(){
  ${weekStrip()}${finCard()}${repCard()}${gymToday()}
  ${isSat(shf(k))&&!isSk(k)?`<div class="free"><b>${t('freeT')}</b><p>${t('freeD')}</p></div>`:''}
  <!--T--><div class="card"><h2>${t('tasks')} · ${dn}/${list.length}</h2><div class="bar"><i style="width:${dn/list.length*100}%"></i></div>
- ${list.map(x=>`<div class="task ${d.done.includes(x.id)?'on':''}${x.id===_pop?' pop':''}" onclick="tg('${x.id}')"><div class="chk">${d.done.includes(x.id)?'✓':''}</div><div class="tx">${L(x)}</div><div class="tm">${x.tm}</div></div>`).join('')}</div><!--/T-->
- <div class="card"><h2>${t('log')}</h2><div class="row"><div><label>🔥 ${t('burn')}</label><input id="bn" type="number" inputmode="numeric" value="${d.burn}" onchange="sd('burn',this.value)"></div><div><label>👟 ${t('steps')}</label><input id="st" type="number" inputmode="numeric" value="${d.steps}" onchange="sd('steps',this.value)"></div></div>
+ ${list.map(x=>`<div class="task ${d.done.includes(x.id)?'on':''}${x.id===_pop?' pop':''}" onclick="tg('${x.id}')"><div class="chk">${d.done.includes(x.id)?'✓':''}</div><div class="tx">${L(x)}</div>${swBtn(x.id,d)}<div class="tm">${x.tm}</div></div>`).join('')}</div><!--/T-->
+ <div class="card"><h2>${t('log')}</h2><div style="margin-bottom:12px"><label>🌅 ${t('wakeT')}</label><input type="time" value="${d.wake||''}" onchange="setWake(this.value)"></div><div class="row"><div><label>🔥 ${t('burn')}</label><input id="bn" type="number" inputmode="numeric" value="${d.burn}" onchange="sd('burn',this.value)"></div><div><label>👟 ${t('steps')}</label><input id="st" type="number" inputmode="numeric" value="${d.steps}" onchange="sd('steps',this.value)"></div></div>
  <div style="margin-top:12px"><label>😴 ${t('sleepH')}</label><input type="number" step="0.5" min="0" max="24" inputmode="decimal" value="${d.sleep||''}" onchange="sd('sleep',this.value);render()"></div>${sleepNote(d.sleep)}
  <button class="btn g" style="width:100%;margin-top:12px" onclick="ph()">${t('paste')}</button>
  <label style="margin-top:12px">${t('note')}</label><textarea onchange="sd('note',this.value)">${esc(d.note)}</textarea><p class="note">BMI ${bmi}</p></div>`}
@@ -351,7 +390,7 @@ function vSet(){const p=S.p;
  <div class="row"><div><label>${t('name')}</label><input value="${esc(p.name)}" onchange="sp('name',this.value)"></div><div><label>${t('h')}</label><input type="number" value="${p.h}" onchange="sp('h',+this.value)"></div>
  <div><label>${t('sw')}</label><input type="number" step="0.1" value="${p.sw}" onchange="sp('sw',+this.value)"></div><div><label>${t('tw')}</label><input type="number" step="0.1" value="${p.tw}" onchange="sp('tw',+this.value)"></div>
  <div><label>${t('sd')}</label><input type="date" value="${p.sd}" onchange="sp('sd',this.value)"></div><div><label>${t('nd')}</label><input type="number" value="${p.nd}" onchange="sp('nd',+this.value)"></div></div></div>
- ${gymSet()}${planSet()}<div class="card"><h2>🕌 ${t('prT')}</h2><div class="row">${PR.map(([id,n])=>`<div><label>${L(n)} · ${prayerTimes(todayKey())[id]}</label><input type="number" inputmode="numeric" value="${S.po[id]}" onchange="spr('${id}',this.value)"></div>`).join('')}</div><p class="note">${t('prN2')}</p></div>
+ ${ntSet()}${gymSet()}${planSet()}<div class="card"><h2>🕌 ${t('prT')}</h2><div class="row">${PR.map(([id,n])=>`<div><label>${L(n)} · ${prayerTimes(todayKey())[id]}</label><input type="number" inputmode="numeric" value="${S.po[id]}" onchange="spr('${id}',this.value)"></div>`).join('')}</div><p class="note">${t('prN2')}</p></div>
  <div class="card"><h2>${t('hs')}</h2><p class="note" style="margin:0">${t('hsd')}</p></div>
  <div class="card"><h2>${t('bk')}</h2><p class="note" style="margin:0 0 10px">${t('bkd')}</p><textarea id="bk">${esc(JSON.stringify(S))}</textarea>
  <div class="row" style="margin-top:10px"><button class="btn g" onclick="cp()">${t('copy')}</button><button class="btn" onclick="im()">${t('imp')}</button></div></div>`}
@@ -476,6 +515,7 @@ function render(){
  const nv=[['today','<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>'],['weight','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 12l3.2-3.2M7.8 14.6h.01M8.8 9.6h.01M12 7.4h.01M16.2 14.6h.01"/></svg>'],['plan','<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3.5"/><path d="M4 10h16M9 3.5v3M15 3.5v3"/></svg>'],['set','<svg viewBox="0 0 24 24"><path d="M5 8h8M18 8h1M5 16h1M10 16h9"/><circle cx="15.5" cy="8" r="2.2"/><circle cx="8" cy="16" r="2.2"/></svg>']];
  if(S.gym.on)nv[2]=['gym','<svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>'];document.getElementById('nav').innerHTML=nv.map(n=>`<button class="${tab===n[0]?'on':''}" onclick="tab='${n[0]}';render();scrollTo(0,0)"><span class="ic">${n[1]}</span>${t(n[0])}</button>`).join('');_pop=null;_first=false}
 theme();render();
+ntCheck();setInterval(ntCheck,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ntCheck()});
 if(dayNum()>(+S.p.nd||30)&&!S.fin){S.fin=1;save();rp(0,'f')}
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
